@@ -1,12 +1,17 @@
+# Dependencies and generated output
 node_modules/
-renders/
-*.mp4
+/renders/
+/output.mp4
+/output_hq.mp4
+/preview_snapshots/
+
+# HyperFrames local caches
 .hyperframes/
-preview_snapshots/
-.DS_Store
-Thumbs.db
 .thumbnails/
 .waveform-cache/
-assets/*.mp4
-assets/*.jpg
-assets/*.wav
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.obsidian/

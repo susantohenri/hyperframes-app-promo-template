@@ -5,6 +5,7 @@
   "scripts": {
     "sync": "node sync.js",
     "sync:import": "node sync.js --import",
+    "clean:project": "node scripts/clean-project.js",
     "predev": "npm run sync",
     "dev": "npx --yes hyperframes@0.8.208 preview",
     "check": "npm run sync && npx --yes hyperframes@0.8.208 check",

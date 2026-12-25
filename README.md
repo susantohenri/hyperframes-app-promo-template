@@ -311,6 +311,42 @@ Di tahap akhir pembuatan video di [`PROMPT_PIPELINE.md`](./PROMPT_PIPELINE.md), 
 | `npm run render:hq` | Merender kualitas tertinggi (CRF rendah) ke `output_hq.mp4`. |
 | `npm run check` | Memeriksa linting, kontras teks, layout overflow, dan sinkronisasi audio. |
 | `npm run snapshot` | Mengambil cuplikan frame PNG pada detik ke-1, 3, dan 5 ke folder `preview_snapshots/`. |
+| `npm run clean:project` | Membersihkan proyek ke kondisi starter siap diisi proyek baru (dry-run default, gunakan `--apply`). |
+
+---
+
+## 🧹 Membersihkan Proyek untuk Aplikasi Baru (`clean:project`)
+
+Sebelum memulai proyek aplikasi baru, gunakan `clean:project` untuk mengembalikan template ke kondisi siap diisi tanpa menghapus komponen inti template.
+
+```bash
+# 1. Lihat apa yang akan dibersihkan (default: tidak mengubah apa pun)
+npm run clean:project
+
+# 2. Terapkan pembersihan setelah daftar disetujui
+npm run clean:project -- --apply
+
+# 3. Isi scenes.json proyek baru dan letakkan asetnya, lalu sinkronkan
+npm run sync
+```
+
+### Apa yang dibersihkan, dipulihkan, dan dipertahankan
+
+| Kategori | Perlakuan |
+|---|---|
+| Output dan cache (`output.mp4`, `output_hq.mp4`, `renders/`, `preview_snapshots/`, `.hyperframes/`, `.thumbnails/`, `.waveform-cache/`) | Dihapus setelah daftar dikonfirmasi; tidak perlu dicadangkan. |
+| Aset proyek langsung di `assets/` (`1.mp4`, `1.wav`, `raw_*.wav`, `Generated Audio*.wav`, `bgm*.mp3`, dan media top-level lain) | Dipindahkan ke karantina bercap waktu di luar repo (tidak dihapus permanen pada langkah pertama). |
+| Konfigurasi proyek (`scenes.json`, `scenes.js`, bagian audio & data default di `index.html`) | Kembalikan ke kondisi starter template (`templates/scenes.starter.json`). |
+| Komponen inti template (`assets/sfx/**`, `assets/voices/**`, `assets/.gitkeep`, `scripts/**`, `sync.js`, `engine.js`, `styles.css`, `package.json`, `hyperframes.json`, `meta.json`, `.gitignore`, `node_modules/`) | Pertahankan tanpa perubahan. |
+
+### Kebijakan aset (baca sebelum menghapus aturan media)
+
+- Ases output dan cache (hasil render, snapshot, cache HyperFrames) **tidak dikomentari ke Git** dan diabaikan melalui `.gitignore`.
+- Aset sumber yang dibagikan (scene, suara, gambar) **tidak disembunyikan hanya karena ekstensi** (`.mp4`, `.jpg`, `.wav` tidak lagi diabaikan secara global). Tentukan sengaja aset mana yang akan di-track; pertimbangkan Git LFS untuk berkas besar.
+- Aset lokal/berlisensi **tidak ikut terlacak tanpa keputusan yang disengaja**. Gunakan `.git/info/exclude` untuk pengecualian hanya pada satu mesin.
+- Hindari mengabaikan seluruh `assets/` — folder itu berisi aset yang digunakan oleh `scenes.json`, `index.html`, dan `sync.js`.
+
+`clean:project` hanya berjalan atas permintaan pengguna, default-nya dry-run, mencadangkan aset proyek sebelum menghapus, dan tidak melakukan staging, commit, atau operasi Git apa pun.
 
 ---
 
